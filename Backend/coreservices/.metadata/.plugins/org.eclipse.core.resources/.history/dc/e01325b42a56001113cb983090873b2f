@@ -1,0 +1,16 @@
+package analytics_dashboard.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import analytics_dashboard.models.Menus;
+
+@Repository
+public interface MenusRepository extends JpaRepository<Menus, Long> {
+	@Query("select M from Menus M, RoleMapping R where M.mid = R.menuId and R.roleId = :role order by M.mid")
+    List<Menus> getMenus(@Param("role") Long role);
+}

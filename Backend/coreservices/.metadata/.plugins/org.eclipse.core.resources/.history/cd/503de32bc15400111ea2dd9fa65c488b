@@ -1,0 +1,109 @@
+package analytics_dashboard.services;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.crypto.SecretKey;
+
+import org.springframework.stereotype.Service;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+@Service
+public class JwtService {
+
+    // ==========================================
+    // SECRET KEY
+    // ==========================================
+
+    public final String SECRETE_KEY =
+            "REALTIMEANALYTICSDASHBOARDJWTSECRETKEY123456789";
+
+    public final SecretKey key =
+            Keys.hmacShaKeyFor(SECRETE_KEY.getBytes());
+
+
+    // ==========================================
+    // GENERATE JWT TOKEN
+    // ==========================================
+
+    public Object generateJWT(
+            Object email,
+            Object role
+    ) throws Exception {
+
+        Map<String, Object> payload =
+                new HashMap<>();
+
+        payload.put("email", email);
+        payload.put("role", role);
+
+        return Jwts.builder()
+
+                .claims(payload)
+
+                .issuedAt(new Date())
+
+                .expiration(
+                        new Date(
+                                new Date().getTime() + 86400000
+                        )
+                )
+
+                .signWith(key)
+
+                .compact();
+    }
+
+
+    // ==========================================
+    // VALIDATE JWT TOKEN
+    // ==========================================
+
+    public Map<String, Object> validateJWT(
+            String token
+    ) throws Exception {
+
+        Claims claims = Jwts.parser()
+
+                .verifyWith(key)
+
+                .build()
+
+                .parseSignedClaims(token)
+
+                .getPayload();
+
+        Date expiration = claims.getExpiration();
+
+        Map<String, Object> payload =
+                new HashMap<>();
+
+
+        // ==========================================
+        // TOKEN EXPIRATION CHECK
+        // ==========================================
+
+        if (expiration == null ||
+                expiration.before(new Date())) {
+
+            throw new Exception("Invalid Token!");
+        }
+
+
+        // ==========================================
+        // RETURN PAYLOAD
+        // ==========================================
+
+        payload.put("email",
+                claims.get("email"));
+
+        payload.put("role",
+                claims.get("role"));
+
+        return payload;
+    }
+}

@@ -1,0 +1,5 @@
+package analytics_dashboard.services;
+
+public class AuthService {
+
+}

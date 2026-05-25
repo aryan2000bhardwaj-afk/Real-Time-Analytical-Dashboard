@@ -1,0 +1,5 @@
+package analytics_dashboard.repository;
+
+public interface UsersRepository {
+
+}

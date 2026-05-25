@@ -1,0 +1,2 @@
+Args = -H:Class=analytics_dashboard.CoreserviceApplication \
+--no-fallback

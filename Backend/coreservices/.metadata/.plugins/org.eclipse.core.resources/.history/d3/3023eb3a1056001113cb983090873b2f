@@ -1,0 +1,20 @@
+package analytics_dashboard;
+
+import org.springframework.aot.generate.Generated;
+import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.beans.factory.support.RootBeanDefinition;
+
+/**
+ * Bean definitions for {@link CoreserviceApplication}.
+ */
+@Generated
+public class CoreserviceApplication__BeanDefinitions {
+  /**
+   * Get the bean definition for 'coreserviceApplication'.
+   */
+  public static BeanDefinition getCoreserviceApplicationBeanDefinition() {
+    RootBeanDefinition beanDefinition = new RootBeanDefinition(CoreserviceApplication.class);
+    beanDefinition.setInstanceSupplier(CoreserviceApplication::new);
+    return beanDefinition;
+  }
+}
